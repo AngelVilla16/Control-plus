@@ -1,15 +1,30 @@
-import React from 'react';
+import * as SecureStore from 'expo-secure-store';
+import { useEffect } from 'react';
 import {
     ScrollView,
     StyleSheet,
     Text,
-    View,
-    TouchableOpacity
+    View
 } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import ObtenerHistorial from '../../services/historial';
+ 
 
 export default function Historial(){
-    const [filtroActual, setFiltroActual] = React.useState('todos');
+    const getHistorial = async ()=>{
+        try{
+            const token:any = await SecureStore.getItemAsync('user_token');
+            const data = await ObtenerHistorial(token);
+            return data;
+        }
+        catch(error:any){
+            console.error("Error al traer el historial: ", error);
+        }
+    }
+
+    useEffect(()=>{
+        getHistorial();
+    },[])
 
     return(
         <ScrollView>
@@ -17,20 +32,7 @@ export default function Historial(){
                 <View style={styles.header}>
                     <Text style={styles.title}>Historial de sus ultimas mediciones</Text>
                 </View>
-                <View style={styles.filtersContainer}>
-                    <TouchableOpacity style={[styles.filterButton, filtroActual === 'todos' && styles.filterButtonActive]} onPress={() => setFiltroActual('todos')}>
-                        <Text style={[styles.filterText, filtroActual === 'todos' && styles.filterTextActive]}>Todos</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={[styles.filterButton, filtroActual === 'glucosa' && styles.filterButtonActive]} onPress={() => setFiltroActual('glucosa')}>
-                        <Text style={[styles.filterText, filtroActual === 'glucosa' && styles.filterTextActive]}>Glucosa</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={[styles.filterButton, filtroActual === 'presion' && styles.filterButtonActive]} onPress={() => setFiltroActual('presion')}>
-                        <Text style={[styles.filterText, filtroActual === 'presion' && styles.filterTextActive]}>Presión</Text>
-                    </TouchableOpacity>
-                </View>
-                <View>
-                    <Text>Últimas mediciones</Text>
-                </View>
+               
                 <View>
 
                 </View>
@@ -55,28 +57,9 @@ const styles = StyleSheet.create({
         color:'#1E5F8E',
         fontSize:22,
         fontWeight:'bold',
+        marginTop:18,
+        textAlign:'center'
     },
-    filtersContainer:{
-        flexDirection: 'row',
-        justifyContent: 'space-around',
-        marginBottom: 24,
-    },
-    filterButton:{
-        paddingVertical: 8,
-        paddingHorizontal: 16,
-        borderRadius: 20,
-        backgroundColor: '#F1F5F9',
-    },
-    filterButtonActive:{
-        backgroundColor: '#1E5F8E',
-    },
-    filterText:{
-        color: '#64748B',
-        fontSize: 14,
-        fontWeight: '500',
-    },
-    filterTextActive:{
-        color: '#FFFFFF',
-    }
+   
     
 });

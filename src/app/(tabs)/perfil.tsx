@@ -92,7 +92,7 @@ export default function Perfil(){
                 </View>
                 <Text style={styles.title}>{nombre}</Text>
                 <Text style={styles.subtitle}>{correo}</Text>
-                <Text style={styles.subtitle}> Indice de masa corporal: {imc.toFixed(2)} {imcText}</Text>
+                <Text style={styles.subtitle}> Indice de masa corporal:{imcText}</Text>
             </View>
 
             <Text style={styles.sectionTitle}>Mis datos</Text>
@@ -165,6 +165,9 @@ export default function Perfil(){
             <Pressable style={styles.btn} onPress={handleGuardarCambios}>
                 <Text style={styles.btnText}>Actualizar datos</Text>
             </Pressable>
+            <Pressable style={styles.btnEliminar} onPress={()=> console.log("Eliminar perfil xd")}>
+                <Text style={styles.btnText}>Eliminar perfil</Text>
+            </Pressable>
         </SafeAreaProvider>
     );
 }
@@ -174,6 +177,7 @@ const styles = StyleSheet.create({
         flex:1,
         backgroundColor:'#F5F7FA',
         padding:16,
+        marginTop:28,
     },
     containerHead:{
         alignItems:'center',
@@ -272,5 +276,14 @@ const styles = StyleSheet.create({
         fontSize:16,
         fontWeight:'600',
         color:'#FFFFFF',
+    },
+    btnEliminar:{
+        width:'100%',
+        alignItems:'center',
+        height:48,
+        borderRadius:12,
+        justifyContent:'center',
+        backgroundColor:'#ea4442',
+        marginTop:10,
     },
 });

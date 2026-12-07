@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react';
 import {
     Modal,
     Pressable,
+    ScrollView,
     StyleSheet,
     Text,
     TextInput,
-    View,
+    View
 } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import ActualizarPerfil from '../services/updateperfil';
@@ -49,37 +50,39 @@ export default function CompletarPerfil(){
     };                                   
 
     return(
-        <SafeAreaProvider style={styles.container}>
-            <Modal transparent={true} visible={true}>
-                <View style={styles.modalOverlay}>
-                    <View style={styles.modalContainer}>
-                        <Text style={styles.title}>Completa tu perfil</Text>
-                        <Text style={styles.subtitle}>Necesitamos algunos datos adicionales para personalizar tu seguimiento de salud.</Text>
-                        <View style={styles.modalContent}>
-                            <View style={styles.modalData}>
-                                <Text style={styles.modalText}>Edad:</Text>
-                                <TextInput style={styles.modalInput} keyboardType='numeric' onChangeText={setEdad}  />
+       <ScrollView>
+            <SafeAreaProvider style={styles.container}>
+                <Modal transparent={true} visible={true}>
+                    <View style={styles.modalOverlay}>
+                        <View style={styles.modalContainer}>
+                            <Text style={styles.title}>Completa tu perfil</Text>
+                            <Text style={styles.subtitle}>Necesitamos algunos datos adicionales para personalizar tu seguimiento de salud.</Text>
+                            <View style={styles.modalContent}>
+                                <View style={styles.modalData}>
+                                    <Text style={styles.modalText}>Edad:</Text>
+                                    <TextInput style={styles.modalInput} keyboardType='numeric' onChangeText={setEdad}  />
+                                </View>
+                                
+                                <View style={styles.modalData}>
+                                    <Text style={styles.modalText}>Peso:  </Text>
+                                    <TextInput style={styles.modalInput} keyboardType='numeric' onChangeText={setPeso}/>
+                                    <Text style={styles.modalText}>KG</Text>
+                                </View>
+                                
+                                <View style={styles.modalData}>
+                                    <Text style={styles.modalText}>Altura:</Text>
+                                    <TextInput style={styles.modalInput} keyboardType='numeric' onChangeText={setAltura} />
+                                    <Text style={styles.modalText}>M</Text>
+                                </View>
                             </View>
-                            
-                            <View style={styles.modalData}>
-                                <Text style={styles.modalText}>Peso:  </Text>
-                                <TextInput style={styles.modalInput} keyboardType='numeric' onChangeText={setPeso}/>
-                                <Text style={styles.modalText}>KG</Text>
-                            </View>
-                            
-                            <View style={styles.modalData}>
-                                <Text style={styles.modalText}>Altura:</Text>
-                                <TextInput style={styles.modalInput} keyboardType='numeric' onChangeText={setAltura} />
-                                <Text style={styles.modalText}>M</Text>
-                            </View>
+                            <Pressable style={styles.btn} onPress={handleCompletar}>
+                                <Text style={styles.btnText}>Confirmar Datos</Text>
+                            </Pressable>
                         </View>
-                        <Pressable style={styles.btn} onPress={handleCompletar}>
-                            <Text style={styles.btnText}>Confirmar Datos</Text>
-                        </Pressable>
                     </View>
-                </View>
-            </Modal>
-        </SafeAreaProvider>
+                </Modal>
+            </SafeAreaProvider>
+       </ScrollView>
     );
 }
 

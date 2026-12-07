@@ -62,7 +62,7 @@ export async function ObtenerGlucosa(token: string): Promise<DataResponse[]> {
             }
         });
 
-         if(!res.ok){
+        if(!res.ok){
             const errorText = await res.text();
             console.error('Error detallado del backend:', errorText);
             throw new Error(`Error del servidor (${res.status}): ${errorText}`);
